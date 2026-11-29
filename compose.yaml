@@ -1,14 +1,15 @@
 services:
   chattybot:
-    image: git.thonlog.com/anthonykwon/chattybot:4.0.0-beta.4.1
+    image: odd.thonlog.com/anthonykwon/chattybot:4.0.0
     restart: unless-stopped
-    #environment:
-      # Uncomment this line to register or unregister command.
-      #- COMMAND_ACTION=register
-      # Uncomment this line to enable development mode.
-      #- DEV_MODE=true
-      # Uncomment this line if you use Workload Identity Federation.
-      #- GOOGLE_APPLICATION_CREDENTIALS=/path/to/your/credentials
+    environment:
+      # Enable this flag to use developer mode with verbose logging
+        DEV_MODE: false
+      # Credential file for Google Cloud Workload Identity Federation
+      #  GOOGLE_APPLICATION_CREDENTIALS: /opt/app/configs/clientLibraryConfig-mybot.json
+      # Numeric or string project id of your Google Cloud
+      # Required when you haven't granted permission for automatic project discovery
+      #  GOOGLE_CLOUD_PROJECT: your_project_id
     volumes:
-      - ./configs:/opt/app/configs:ro
-      - ./log:/opt/app/log
+      - ./configs:/opt/app/configs:z,ro
+      - ./logs:/opt/app/logs:Z
