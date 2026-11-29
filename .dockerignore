@@ -1,12 +1,21 @@
-.idea
-.git
-.gitignore
-.vscode
+# Ignore everything by default
+**
+
+# NPM package manifests
+!package.json
+!package-lock.json
+
+# TypeScript definitions and sources
+!global.d.ts
+!tsconfig.json
+!src
+
+# Runtime pre-check entrypoint
+!pre-check.js
+
+# Assets (excluding Documentation)
+!assets
 assets/docs
-build
-configs
-compose.yaml
-Dockerfile
-logs
-node_modules
-README.md
+
+# License file
+!LICENSE

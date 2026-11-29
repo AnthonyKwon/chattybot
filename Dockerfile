@@ -10,7 +10,7 @@ RUN apk add --no-cache npm
 
 # copy repository from host and build it
 COPY ./ ./
-RUN NPM ci && npm run build
+RUN npm ci && npm run build
 
 # remove devDependencies which are unused in docker image
 RUN npm prune --omit=dev
