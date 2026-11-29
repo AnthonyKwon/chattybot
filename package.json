@@ -13,10 +13,7 @@
     "@google-cloud/text-to-speech": "^5.2.0",
     "@snazzah/davey": "^0.1.6",
     "discord.js": "^14.22.1",
-    "google-auth-library": "^10.3.0",
     "random-words": "^2.0.1",
-    "sodium": "^3.0.2",
-    "typescript": "^5.9.2",
     "winston": "^3.11.0",
     "winston-daily-rotate-file": "^5.0.0"
   },
@@ -31,6 +28,6 @@
     "unregister": "COMMAND_ACTION=unregister npm run start"
   },
   "devDependencies": {
-    "discord-api-types": "^0.38.22"
+    "typescript": "^5.9.2"
   }
 }
