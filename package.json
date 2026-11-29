@@ -8,19 +8,12 @@
   },
   "main": "pre-check.js",
   "dependencies": {
-    "@discordjs/opus": "^0.11.0",
     "@discordjs/voice": "^0.19.2",
     "@google-cloud/text-to-speech": "^7.2.0",
-    "@noble/ciphers": "^2.4.0",
     "discord.js": "^14.28.1",
     "random-words": "^2.0.1",
     "winston": "^3.11.0",
     "winston-daily-rotate-file": "^5.0.0"
-  },
-  "overrides": {
-    "@discordjs/node-pre-gyp": {
-      "tar": "7.5.21"
-    }
   },
   "description": "Simple Discord Text-to-Speech Bot for Voice Channel.",
   "license": "GPL-2.0-or-later",
