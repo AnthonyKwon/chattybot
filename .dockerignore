@@ -3,8 +3,10 @@
 .gitignore
 .vscode
 assets/docs
-configs/*.example
+build
+configs
 compose.yaml
 Dockerfile
-LICENSE
-README
+logs
+node_modules
+README.md

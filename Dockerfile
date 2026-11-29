@@ -1,14 +1,20 @@
-FROM alpine:3.22.1
+# use alpine 3.24 as image base
+FROM alpine:3.24.4
 
-RUN apk add nodejs npm
-RUN apk add autoconf automake gcc g++ libtool make python3
+# install Node.js and NPM to build and run chattybot
+RUN apk add --no-cache nodejs npm
 
-RUN mkdir /opt/app
+# copy whole repository (without excluded files) inside image
 WORKDIR /opt/app
 COPY ./ ./
 
-RUN npm install && npm run build
-RUN apk del autoconf automake gcc g++ libtool make python3
+# install NPM dependencies and build the chattybot
+RUN npm ci && npm run build
+
+# delete all typescript sources to trim image size
 RUN rm -r /opt/app/src /opt/app/global.d.ts /opt/app/tsconfig.json
 
-ENTRYPOINT ["/usr/bin/npm", "start"]
+# uninstall NPM which is build-time only dependency
+RUN apk del npm
+
+ENTRYPOINT ["/usr/bin/node", "/opt/app/pre-check.js"]
