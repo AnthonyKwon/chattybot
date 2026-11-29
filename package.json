@@ -8,11 +8,11 @@
   },
   "main": "pre-check.js",
   "dependencies": {
-    "@discordjs/opus": "^0.10.0",
-    "@discordjs/voice": "^0.19.0",
-    "@google-cloud/text-to-speech": "^5.2.0",
-    "@snazzah/davey": "^0.1.6",
-    "discord.js": "^14.22.1",
+    "@discordjs/opus": "^0.11.0",
+    "@discordjs/voice": "^0.19.2",
+    "@google-cloud/text-to-speech": "^7.2.0",
+    "@noble/ciphers": "^2.4.0",
+    "discord.js": "^14.28.1",
     "random-words": "^2.0.1",
     "winston": "^3.11.0",
     "winston-daily-rotate-file": "^5.0.0"
@@ -28,6 +28,6 @@
     "unregister": "COMMAND_ACTION=unregister npm run start"
   },
   "devDependencies": {
-    "typescript": "^5.9.2"
+    "typescript": "^7.0.0"
   }
 }
