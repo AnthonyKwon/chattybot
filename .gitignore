@@ -22,6 +22,8 @@ logs/
 # NPM packages
 node_modules
 
+# Docker compose
+compose.yaml
 
 # Chopped-down JetBrains gitignore for WebStorm
 # Check out https://github.com/github/gitignore/blob/main/Global/JetBrains.gitignore for original
