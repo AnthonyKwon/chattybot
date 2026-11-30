@@ -1,7 +1,7 @@
 services:
   chattybot:
     image: odd.thonlog.com/anthonykwon/chattybot:4.0.0
-    restart: unless-stopped
+    restart: on-failure:3
     #environment:
       # Uncomment to use developer mode with verbose logging
       #  DEV_MODE: true
