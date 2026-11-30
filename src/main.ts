@@ -2,6 +2,7 @@ import { Client, Events, GatewayIntentBits } from 'discord.js';
 import { ConversationManager } from './modules/conversation/Conversation';
 import * as command from './modules/discord/command/Command';
 import config from './modules/config/ConfigLoader';
+import { getDiscordToken } from './modules/config/TokenReader';
 import logger from './modules/log/Logger';
 import { name as appName, version } from '../package.json';
 
@@ -134,4 +135,4 @@ process.on('SIGINT', exitHandler);
 process.on('SIGTERM', exitHandler);
 
 // initialize discord module
-client.login(config.discord.token);
+client.login(getDiscordToken());
