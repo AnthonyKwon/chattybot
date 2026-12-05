@@ -17,7 +17,7 @@ export default async function onMessageReceive(message: Message) {
     try {
         // create speech data to synthesize
         const author: GuildMember | null = message.member;
-        const text: string = fixMessage(message);
+        const text: string = fixMessage(message, conversation.locale);
 
         // ignore when author or invalid or text contains nothing
         if (!author || !text) return;

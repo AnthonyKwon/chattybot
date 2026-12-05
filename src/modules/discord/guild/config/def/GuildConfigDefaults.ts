@@ -1,6 +1,6 @@
 import config from '../../../../config/ConfigLoader';
 import { ConversationEndBehavior } from '../../../../conversation/EndBehavior';
-import { IGuildConfigItem } from './IGuildConfig';
+import { IGuildConfigItem } from './IGuildConfigItem';
 
 //
 export const GuildConfigDefaults = (): IGuildConfigItem => ({

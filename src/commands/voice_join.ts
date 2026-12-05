@@ -12,7 +12,8 @@ import {
 } from 'discord.js';
 import {generate} from 'random-words';
 import {getString} from '../modules/i18n/GetString';
-import config from '../modules/config/ConfigLoader';
+import { GuildConfig } from '../modules/discord/guild/config/GuildConfig';
+import GlobalConfig from '../modules/config/ConfigLoader';
 import logger from '../modules/log/Logger';
 import {createReport} from '../modules/log/report/Report';
 import {ConversationManager} from '../modules/conversation/Conversation';
@@ -59,8 +60,11 @@ function verify(voiceChannel: VoiceBasedChannel | undefined, textChannel: GuildT
 }
 
 async function commandHandler(interaction: ChatInputCommandInteraction) {
-    const locale: Locale = getCurrentLocale(interaction);
     const member: GuildMember = interaction.member as GuildMember;
+
+    // get configuration for current guild
+    const config = GuildConfig.for(interaction.guild!.id);
+    const locale = config.getOverride('general.locale') ?? interaction.guild!.preferredLocale;
 
     // get voice channel from options
     let channel = interaction.options.getChannel(getString(Locale.EnglishUS, 'command.join.options.0.name')) as VoiceBasedChannel | undefined;
@@ -78,15 +82,17 @@ async function commandHandler(interaction: ChatInputCommandInteraction) {
         return;
     }
 
+    // create conversation used by this session
+    const conversation = ConversationManager.create(interaction, channel);
+
     try {
         // use TTSUser class to parse username properly
         const threadWord = generate({ exactly: 2, maxLength: 7, formatter: (word, index) => index === 0 ? word.slice(0, 1).toUpperCase().concat(word.slice(1)) : word, join: '' });
-        const threadDate = resolveTimestamp(`<t:${Math.floor(Date.now() / 1000)}:f>`, await interaction.fetchReply());
+        const threadDate = resolveTimestamp(`<t:${Math.floor(Date.now() / 1000)}:f>`, locale);
         const threadName = `${threadWord} (${threadDate})`;
-        const options = new ThreadOptions(threadName, config.discord.archiveDuration, config.cooldown);
+        const options = new ThreadOptions(threadName, GlobalConfig.discord.archiveDuration, conversation.config.general.cooldown);
 
         // try to start the conversation
-        const conversation = ConversationManager.create(interaction, channel);
         await conversation.start(options);
 
         // send success reply to user
@@ -99,6 +105,9 @@ async function commandHandler(interaction: ChatInputCommandInteraction) {
         logger.error({ topic: 'discord.command', message: 'error occurred while joining voice channel!' });
         logger.error({ topic: 'discord.command', message: err.stack });
 
+        // destroy the current conversation if it's failed to start
+        if (!conversation.started) await conversation.destroy();
+
         // create an error report
         const report = createReport(err, interaction.user.id);
 
@@ -107,7 +116,7 @@ async function commandHandler(interaction: ChatInputCommandInteraction) {
 
         // build interaction to send report
         const errorInteraction = {
-            content: getString(interaction.guild!.preferredLocale, 'error.generic', report),
+            content: getString(locale, 'error.generic', report),
             files: [ (new AttachmentBuilder(resolve(global.appRoot, 'logs/report', report))) ]
         };
 

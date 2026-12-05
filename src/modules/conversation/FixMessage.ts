@@ -1,6 +1,5 @@
 import { Message } from 'discord.js';
 import { getString } from '../i18n/GetString';
-import { getCurrentLocale } from '../i18n/GetCurrentLocale';
 import {getRelativeTime} from "../i18n/GetDateTime";
 //
 const skipMark = '󳋖󵐈';
@@ -35,23 +34,22 @@ function resolveSnowflake(message: string, data: Message): string {
  * @param message Current message.
  * @param data Data object for the message.
  */
-export function resolveTimestamp(message: string, data: Message): string {
+export function resolveTimestamp(message: string, locale: string): string {
     const timestampRegex: RegExp = /<t:(\d+)(:[DdFfRTt])?>/g;
     return message.replace(timestampRegex, function(_match, timestamp: string, printFormat: string): string {
         const date = new Date(Number.parseInt(timestamp) * 1000);
         if (printFormat === ':t')
-            return date.toLocaleTimeString(getCurrentLocale(data), { hour: "numeric", minute: "numeric", second: undefined });
+            return date.toLocaleTimeString(locale, { hour: "numeric", minute: "numeric", second: undefined });
         else if (printFormat === ':T')
-            return date.toLocaleTimeString(getCurrentLocale(data), { hour: "numeric", minute: "numeric", second: "numeric" });
+            return date.toLocaleTimeString(locale, { hour: "numeric", minute: "numeric", second: "numeric" });
         else if (printFormat === ':d')
-            return date.toLocaleDateString(getCurrentLocale(data), { year: "numeric", month: "numeric", day: "numeric" });
+            return date.toLocaleDateString(locale, { year: "numeric", month: "numeric", day: "numeric" });
         else if (printFormat === ':D')
-            return date.toLocaleDateString(getCurrentLocale(data), { year: "numeric", month: "long", day: "numeric" });
+            return date.toLocaleDateString(locale, { year: "numeric", month: "long", day: "numeric" });
         else if (printFormat === ':F')
-            return date.toLocaleString(getCurrentLocale(data), { year: "numeric", month: "long", day: "numeric", weekday: "long", hour: "numeric", minute: "numeric", second: undefined });
+            return date.toLocaleString(locale, { year: "numeric", month: "long", day: "numeric", weekday: "long", hour: "numeric", minute: "numeric", second: undefined });
         else if (printFormat === ':R') {
             const now = new Date();
-            const locale = getCurrentLocale(data);
 
             // ref: https://developer.mozilla.org/en-US/docs/Web/JavaScript/Reference/Global_Objects/Object/valueOf
             // get Year differences between now target date
@@ -75,7 +73,7 @@ export function resolveTimestamp(message: string, data: Message): string {
             return getRelativeTime(locale, diff, 'second');
         }
         else
-            return date.toLocaleString(getCurrentLocale(data), { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "numeric", second: undefined });
+            return date.toLocaleString(locale, { year: "numeric", month: "long", day: "numeric", hour: "numeric", minute: "numeric", second: undefined });
     });
 }
 
@@ -84,9 +82,9 @@ export function resolveTimestamp(message: string, data: Message): string {
  * @param message Current Message.
  * @param data Data object for the Message.
  */
-function removeURI(message: string, data: Message): string {
+function removeURI(message: string, locale: string): string {
     const uriRegex: RegExp = /(https?|ftp|mailto|file|data|irc):\/?\/?((?:[\w]+(?:\:[\w]+)?@)?(?:[a-zA-Z0-9-]+(?:\.[a-zA-Z0-9-]+)*|\[[A-Fa-f0-9:]+\]))(:[\d]{1,5})?(\/[a-zA-Z0-9\.~!*'();:@=+$,\/%#\[\]-]*)?(\?[\w\.~!*'();:@&=+$,?%\[\]-]*)?(#[\w\.~!*'();:@&=+$,?%#\[\]-]*)?/g;
-    return message.replace(uriRegex, `${skipMark}(${getString(getCurrentLocale(data), 'message.fix.link')})${skipMark}`);
+    return message.replace(uriRegex, `${skipMark}(${getString(locale, 'message.fix.link')})${skipMark}`);
 }
 
 function removeSpecialChar(message: string): string {
@@ -95,26 +93,32 @@ function removeSpecialChar(message: string): string {
     // remove special character from message (excluding skipping area)
     let messageArray: string[] = message.split(skipMark);
     for (let i = 0; i < messageArray.length; i+=2) {
-       messageArray[i] = messageArray[i].replace(specialRegex, '');
+        messageArray[i] = messageArray[i].replace(specialRegex, '');
     }
 
     return messageArray.join('');
 }
 
-export function fixMessage(data: Message): string {
+/**
+ * Fix message content to properly parsed by TTS engine.
+ * @param data message object with content contained
+ * @param locale guild locale of the message located
+ * @returns Fixed version of the message.
+ */
+export function fixMessage(data: Message, locale: string = 'en'): string {
     let newMessage: string = data.content;
 
     // replace unintended specialAlt to whitespace from current message
     newMessage.replace(skipMark, ' ');
 
     // resolve snowflake in current message
-     newMessage = resolveSnowflake(newMessage, data);
+    newMessage = resolveSnowflake(newMessage, data);
 
     // resolve timestamp from current message
-    newMessage = resolveTimestamp(newMessage, data);
+    newMessage = resolveTimestamp(newMessage, locale);
 
     // replace link to dummy text
-    newMessage = removeURI(newMessage, data);
+    newMessage = removeURI(newMessage, locale);
 
     // remove special characters from message
     newMessage = removeSpecialChar(newMessage);

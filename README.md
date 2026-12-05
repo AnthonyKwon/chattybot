@@ -1,30 +1,19 @@
-# 💬 Chatty: Simple Discord Text-to-Speech Bot
+# Chatty: Simple Discord Text-to-Speech Bot
 
 Chatty is a simple, open-source Text-to-Speech (TTS) bot for Discord, designed to bring your server's voice channels to life. Built with Node.js, it's configurable and easy to set up.
 
-## ✨ Features
+## Features
 
 - **High-Quality TTS**: Utilizes Google Cloud Text-to-Speech for natural-sounding voices.
 - **Multi-language Support**: Configurable to work with different languages.
 - **Easy to Use**: Simple commands to join/leave voice channels and manage the bot.
 - **Configurable**: Customize the bot's behavior, TTS voice, and more through simple JSON configuration files.
 
-## 📋 Requirements
+## Requirements
 
 - **Node.js** version 22.12.0 or higher
-- **Build Tools** for sodium
-  - Windows user can install dependencies by this command:
 
-    ```batch
-    npm install --global --production --add-python-to-path windows-build-tools
-    ```
-
-  - macOS/Linux needs packages below:
-    - `make`
-    - `gcc` with C++ support
-    - `libtool`
-
-## 🚀 Installation
+## Installation
 
 1. **Clone the repository**
 
@@ -55,7 +44,7 @@ Chatty is a simple, open-source Text-to-Speech (TTS) bot for Discord, designed t
     npm run register
     ```
 
-## <a name="configuration"></a>⚙️ Configuration
+## <a name="configuration"></a>Configuration
 
 Chatty is configured through three files in the `configs/` directory:
 
@@ -65,7 +54,7 @@ Chatty is configured through three files in the `configs/` directory:
 
 Please refer [CONFIGURATION.md](assets/docs/CONFIGURATION.md) for more details.
 
-## ▶️ Usage
+##  Usage
 
 ### Authentication
 
@@ -111,10 +100,10 @@ There are two ways to run Chatty:
 
 We also have [systemd unit file](assets/docs/systemd-service-units/chattybot.service) and [docker image](https://git.thonlog.com/AnthonyKwon/-/packages/container/chattybot) for automation.  
 
-## 🙌 Contributing
+## Contributing
 
 Pull requests are welcome! For major changes, please open an issue first to discuss what you would like to change.
 
-## 📜 License
+## License
 
 This project is licensed under the [GNU General Public License, version 2](https://www.gnu.org/licenses/old-licenses/gpl-2.0.html).

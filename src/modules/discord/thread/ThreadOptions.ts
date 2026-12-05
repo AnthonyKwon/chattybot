@@ -7,17 +7,17 @@ export class ThreadOptions {
     /** Auto-archive duration */
     public autoArchiveDuration: ThreadAutoArchiveDuration;
     /** Cooldown of the chat */
-    public rateLimitPeruser: number;
+    public rateLimitPerUser: number;
 
     /**
      * Create new {@link ThreadOptions} object.
      * @param name name of the thread
      * @param autoArchiveDuration auto-archive duration
-     * @param rateLimitPeruser cooldown of the chat
+     * @param rateLimitPerUser cooldown of the chat
      */
-    constructor(name: string, autoArchiveDuration: ThreadAutoArchiveDuration = ThreadAutoArchiveDuration.OneHour, rateLimitPeruser: number = 0) {
+    constructor(name: string, autoArchiveDuration: ThreadAutoArchiveDuration = ThreadAutoArchiveDuration.OneHour, rateLimitPerUser: number = 0) {
         this.name = name;
         this.autoArchiveDuration = autoArchiveDuration;
-        this.rateLimitPeruser = rateLimitPeruser;
+        this.rateLimitPerUser = rateLimitPerUser;
     }
 }
